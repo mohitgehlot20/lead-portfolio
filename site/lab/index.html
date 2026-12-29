@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141e44">
+<meta name="description" content="Explore how a linear regression model fits synthetic energy data in your browser.">
+<title>Energy Lab — Mohit Gehilot</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="stack.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><strong>MG<span>.</span> &nbsp; Energy Lab</strong><a href="../index.html#lab">Portfolio</a></header>
+<main>
+<div class="intro">
+<small>Interactive ML demo</small>
+<h1>How does heat affect electricity use?</h1>
+<p>Choose an outdoor temperature to estimate daily electricity use for a fictional home with air conditioning.</p>
+</div>
+<div class="board">
+<div class="controls">
+<div class="row"><label for="temp">Temperature</label><output for="temp" id="degrees">32 °C</output></div>
+<input type="range" min="20" max="40" step="1" id="temp" value="32">
+<div class="row scale"><span>20 °C</span><span>40 °C</span></div>
+<p>Estimated daily usage</p>
+<strong id="prediction" aria-live="polite"></strong>
+<p id="delta"></p>
+<button id="reset">Reset to 32 °C</button>
+</div>
+<div class="plot">
+<svg viewBox="0 0 404 280" role="img" aria-label="Scatter plot of daily electricity use against temperature with a fitted regression line. The highlighted point moves along the line as temperature changes.">
+<g id="grid"></g>
+<g id="points"></g>
+<path id="fit" stroke="#244bec" stroke-width="2.7"/>
+<path id="guide" stroke="#111c41" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>
+<circle id="mark" r="7" stroke="#fff" stroke-width="2.5" fill="#141e44"/>
+</svg>
+<div class="legend"><span>Sample days</span><span>Model fit</span><span>Estimate</span></div>
+</div>
+</div>
+<article>
+<h2>How it works</h2>
+<p>This page fits a straight line to 28 synthetic days using ordinary least squares. The line minimises the sum of squared differences between the sample readings and the fitted values.</p>
+<p id="slope"></p>
+<p>In a real home, occupancy, humidity, appliances and insulation also affect electricity use. This example only models temperature. It uses no customer data.</p>
+</article>
+</main>
+<footer>Mohit Gehilot &nbsp; / &nbsp; <a href="../index.html#lab">View portfolio</a></footer>
+</body>
+</html>
