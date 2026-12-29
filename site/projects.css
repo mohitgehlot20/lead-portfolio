@@ -1,0 +1,134 @@
+.toggle{display:none}
+.links a {display:inline-flex;align-items:center;gap:8px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #627ffa;outline-offset:5px}
+a,summary{transition:color .2s,background .2s}
+.primary{padding:14px 27px}
+#work{padding-bottom:54px}
+.graph svg{width:100%;display:block}
+#github{padding-top:56px}
+.split{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.split a{color:var(--blue);font-size:15px;font-weight:bold}
+.split a:hover{text-decoration:underline;text-underline-offset:4px}
+#android{display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:start}
+#android h2{margin-bottom:22px}
+.android-title p{max-width:385px;font-size:18px}
+.forks a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:25px 0;border-bottom:1px solid var(--line)}
+.forks a:first-child{padding-top:0}
+.forks p{margin-top:6px}
+.forks span{font:14px monospace;color:var(--blue);white-space:nowrap}
+@media(max-width:1040px){
+  .forks a{align-items:start;flex-direction:column}
+  .links a{gap:6px}
+  nav{gap:22px}
+}
+@media(max-width:850px){
+  #android{grid-template-columns:1fr;gap:26px}
+  .android-title p{max-width:none}
+  .forks a:first-child{padding-top:12px}
+  .hero{grid-template-columns:55% 45%}
+  .hero .links{gap:16px}
+  .hero .links a{font-size:14px}
+  .hero .primary{padding:12px 17px}
+  .art{width:100%}
+  header{height:75px;gap:16px}
+  nav{font-size:14px;gap:15px}
+  nav .outline{padding:9px 12px;font-size:14px}
+}
+@media(max-width:740px){
+  header{position:relative;z-index:2}
+  header nav{margin-left:auto}
+  .toggle{display:grid;gap:6px;background:none;border:0;padding:14px 4px;cursor:pointer}
+  .toggle span{width:24px;height:2px;background:#141720}
+  nav a:not(.outline){display:none}
+  nav.open{display:flex;position:absolute;top:100%;left:-6.8%;width:113.6%;background:#fafaf7;box-shadow:0 12px 15px -12px #13265446;flex-direction:column;align-items:start;gap:0;padding:8px 7% 24px}
+  nav.open a:not(.outline){display:block;font-size:18px;padding:10px 0;width:100%}
+  nav.open .outline{margin-top:10px}
+  .hero{grid-template-columns:1fr;padding:48px 0 18px}
+  .art{max-width:420px;margin-top:16px}
+  .hero .links{gap:18px}
+  h1{font-size:clamp(74px,22vw,100px)}
+  h2{font-size:clamp(36px,9vw,48px)}
+  .split{flex-wrap:wrap}
+  .forks a{gap:9px}
+  .hero .intro{max-width:500px}
+  #work{padding-bottom:38px}
+  .job .role{margin-bottom:7px}
+  .links a{gap:5px}
+}
+@media(max-width:410px){
+  .hero .links{gap:14px}
+  .hero .primary{padding:11px 14px}
+  .hero .links a{font-size:14px}
+  .hero .links svg{width:16px}
+  .split{display:block;margin-bottom:26px}
+  .split h2{margin-bottom:12px}
+}
+@media(max-width:365px){.hero .links svg{display:none}.hero .links{gap:12px}}
+#work summary{row-gap:12px}
+#work summary .mono{font-weight:bold;color:var(--blue);letter-spacing:.6px}
+#work summary i{grid-column:3;grid-row:1/3;align-self:center}
+#work .lead{grid-column:1/3;max-width:805px;color:#495261;font-size:17px}
+#work .desc{max-width:none;margin-right:60px;display:grid;grid-template-columns:1fr 1fr;gap:10px 5%}
+.desc h3{font-size:19px;letter-spacing:-.02em}
+.desc p{font-size:16px;margin-top:6px}
+.desc .tags,.deep{grid-column:1/-1;margin-top:4px}
+.deep{color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:16px;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.experiment{display:flex;flex-direction:column;align-items:start;border-radius:18px;padding:clamp(22px,2.7vw,36px);background:#141e44;color:white}
+.graph{width:100%;padding:0 4%;max-width:480px;margin:0 auto 20px}
+.experiment h3{font-size:32px}
+.experiment p{font-size:17px;margin:13px 0 26px;color:#dae5ff}
+.experiment .links{margin-top:auto;gap:19px;flex-wrap:wrap}
+.experiment .primary{background:#9cf3cb;color:#141e44;padding:12px 18px}
+.experiment .primary:hover{background:white}
+.experiment .links a:not(.primary):hover{color:#9cf3cb}
+.source-list a{display:grid;grid-template-columns:29% 1fr 24%;align-items:start;gap:24px;border-top:1px solid var(--line);padding:26px 0}
+.source-list span,.forks span{font:14px/1.6 monospace;color:var(--blue);text-align:right}
+.source-list h3,.forks h3{font-size:clamp(21px,1.85vw,26px)}
+.source-list p,.forks p,#contact p{color:#485160;font-size:16px}
+.forks p{max-width:435px}
+#contact{display:grid;grid-template-columns:32% 1fr;gap:7%;align-items:center}
+#contact h2{margin-bottom:18px}
+#contact p{max-width:490px;margin-bottom:22px;font-size:18px}
+#contact .links{flex-wrap:wrap}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;object-position:center 63%;border-radius:17px}
+nav{gap:clamp(16px,2vw,30px)}
+@media(max-width:960px){
+  #work summary{grid-template-columns:1fr 44px}
+  #work summary .mono{grid-row:1;grid-column:1}
+  #work summary strong{grid-column:1}
+  #work summary i{grid-column:2;grid-row:1/3}
+  #work summary .lead{grid-column:1/-1}
+  #work .desc{margin-right:0}
+  .source-list a{grid-template-columns:1fr auto;gap:10px}
+  .source-list p{grid-row:2;grid-column:1/-1;max-width:675px}
+  .experiment .links{gap:12px}
+  .experiment .links a{font-size:14px}
+  .experiment .primary{padding:10px 13px}
+  .hero .eyebrow{font-size:12px;letter-spacing:.5px}
+}
+@media(max-width:850px){
+  #work .desc,.pair{grid-template-columns:1fr}
+  #contact{grid-template-columns:34% 1fr;gap:5%}
+  .portrait{aspect-ratio:.8}
+  nav{gap:13px}
+  #github{padding-top:45px}
+}
+@media(max-width:740px){
+  #contact{display:flex;align-items:start;flex-direction:column;gap:27px}
+  .portrait{width:min(100%,390px);aspect-ratio:1.4}
+  .source-list a{display:block}
+  .source-list p{margin:10px 0}
+  .source-list span{font-size:13px}
+  #work .lead{font-size:16px}
+  #work summary{row-gap:10px;padding:23px 0}
+  #work summary i{height:38px;width:38px;line-height:35px}
+  #work summary strong{font-size:24px}
+  .hero .eyebrow{font-size:11px}
+  #work h2{max-width:90%}
+  .hero h1{margin-top:23px}
+  .experiment h3{font-size:28px}
+  .experiment p{font-size:16px}
+  .experiment .links{gap:16px}
+  #contact p{font-size:16px}
+}
