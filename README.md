@@ -1,6 +1,10 @@
-# Mohit Gehilot
+# Mohit Gehilot | Lead Software Engineer
 
-Personal engineering portfolio with case studies in distributed systems, data pipelines and cloud identity.
+Engineering leadership portfolio covering distributed systems, modernization, production reliability, data pipelines, cloud identity and technical delivery.
+
+## Engineering reference projects
+
+See [engineering examples](engineering/README.md) for a deterministic dependency rollout planner and SLO error-budget calculator, with automated Python tests and synthetic inputs.
 
 ## Interactive projects
 
@@ -27,7 +31,7 @@ With Node.js and Python 3 installed, run the same checks used in CI.
 bash tests/check.sh
 ```
 
-The suite runs all 624 retry scenarios, exercises Energy Lab's slider and reset handlers, checks local links and download targets, and refreshes the two downloadable demo archives.
+The suite runs all 624 retry scenarios, exercises Energy Lab's slider and reset handlers, checks local links and download targets, and refreshes the two downloadable demo archives. It also runs the five tests for the engineering examples.
 
 ## Delivery
 
