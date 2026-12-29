@@ -7,3 +7,5 @@ done
 node site/retries/test.cjs
 node tests/energy.cjs
 python3 tests/links.py
+
+python3 -m unittest discover -s engineering -v
