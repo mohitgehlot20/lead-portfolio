@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Retry simulator — Mohit Gehilot</title>
+<link href="stack.svg" rel="icon">
+<link href="style.css" rel="stylesheet">
+<script defer src="model.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><a href="../index.html#work">MG<span>.</span></a><a href="../index.html#demos">Back to portfolio</a></header>
+<main>
+<small>Distributed systems</small>
+<h1>When retries collide</h1>
+<p>A batch of 240 jobs reaches a service at the same time. Change the outage length and recovery capacity to see what happens when clients retry together or spread their requests over time.</p>
+<div class="settings">
+<label for="outage">Outage duration <output id="duration" for="outage"></output>
+<input aria-label="Outage duration in seconds" id="outage" type="range" min="0" max="12" value="3" step="1"></label>
+<label for="capacity">Capacity after recovery <output id="rate" for="capacity"></output>
+<input aria-label="Recovery capacity in jobs per second" id="capacity" type="range" min="10" max="240" value="50" step="10"></label>
+<button id="reset">Reset</button>
+</div>
+<div class="results">
+<article><h2>Fixed interval</h2><p>Each failed request retries after one second.</p><div id="fixed"></div></article>
+<article><h2>Backoff with jitter</h2><p>Each retry waits a random time within a growing window.</p><div id="spread"></div></article>
+</div>
+<div class="legend"><span>Attempts per second</span><span>Outage</span><span>Capacity after recovery</span></div>
+<p role="status" id="summary"></p>
+<details><summary>What does the simulation assume?</summary>
+<p>Each job gets six attempts, including its first request at second zero. During the outage, every attempt fails. Once service resumes, the first requests in each one-second interval succeed up to the capacity limit. Any excess requests fail immediately.</p>
+<p>With jitter, each failed job draws an independent whole-second delay from 1 to 2, 4, 8, 8 or 8 seconds for successive retries. The simulation uses a fixed random seed for reproducibility. Both charts use the same axes.</p>
+<p>Longer delays can keep jobs alive through a longer outage, but can also delay completion. The model uses synthetic traffic and makes no network calls. It does not simulate message visibility timeouts, processing latency or duplicate deliveries.</p>
+</details>
+</main><footer>Mohit Gehilot <a href="../Retry-simulator-source.zip" download>Download source</a></footer>
+</body></html>
