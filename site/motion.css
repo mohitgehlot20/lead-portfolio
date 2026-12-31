@@ -223,3 +223,138 @@ header .outline {
   body{background:white}
   #work details,.highlights article,.writing-note{box-shadow:none;background:white}
 }
+
+/* Editorial systems — an original design inspired by grid-led design publications.
+   Keep the content, source links, disclosures and interactive diagrams unchanged. */
+body {
+ --blue:#2349e0;--line:#c9cbc6;--ink:#17201f;--paper:#f7f6ee;
+ background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;
+}
+main,header,footer {width:min(90%,1340px)}
+main {counter-reset:chapter}
+header.liquid-nav {
+ border-radius:10px; margin-top:14px;top:14px;
+ border:1px solid #d4d8d0;background:rgba(247,246,238,.92);
+ box-shadow:0 5px 16px #17201f0b; min-height:68px;
+}
+header.liquid-nav.refractive {
+ backdrop-filter:blur(8px) saturate(125%) url(#portfolio-glass-refraction);
+ -webkit-backdrop-filter:blur(8px) saturate(125%) url(#portfolio-glass-refraction);
+}
+header.liquid-nav .logo {font-size:30px;font-weight:800;letter-spacing:-2.6px}
+header.liquid-nav nav a:not(.outline) {border-radius:5px;padding:9px 6px}
+header.liquid-nav .nav-lens {border-radius:7px;background:#e0e7ff;border-color:#e8edff;box-shadow:inset 0 1px 1px #fff}
+header.liquid-nav .outline {border-radius:5px;background:#244bec;color:white;border:1px solid #244bec;box-shadow:none}
+header.liquid-nav .outline:hover {background:#1837b7}
+header.liquid-nav .toggle {border-radius:6px;background:var(--paper);border-color:var(--line)}
+header.liquid-nav nav.open {border-radius:8px;background:var(--paper);border-color:var(--line)}
+.hero {position:relative;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);min-height:min(695px,79vh);gap:4%;padding:78px 0 88px}
+.hero>div:first-child {position:relative;z-index:1;min-width:0}
+.hero .eyebrow {width:max-content;max-width:100%;border:none;border-radius:0;padding:0;background:none;letter-spacing:.1em;color:var(--blue);line-height:1.5;font-size:12px}
+.hero .eyebrow:before {width:24px;height:1px;border-radius:0;flex:none}
+.hero h1 {font-size:clamp(78px,9.2vw,142px);font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:-.085em;line-height:.89;margin:24px 0 34px -6px}
+.hero h1 .line:nth-child(2) {font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;letter-spacing:-.075em;color:var(--blue);line-height:1}
+.hero h1 .line {padding-bottom:.12em;margin-bottom:-.12em}
+.intro {max-width:610px;color:#4b5350;font-size:clamp(18px,1.45vw,21px);letter-spacing:0;line-height:1.65}
+.intro strong {color:var(--ink)}
+.links {gap:22px}
+.primary,.outline,.experiment .primary {border-radius:5px;box-shadow:none}
+.primary {background:var(--blue);border-color:var(--blue);font-size:15px}
+.art {width:100%;max-width:none;min-width:0;aspect-ratio:1.06;display:grid;place-items:center;position:relative;background:#e9edfa;border:1px solid #cdd5e8;border-radius:3px;isolation:isolate;overflow:hidden;margin:0}
+.art:before {inset:0;border-radius:0;background:repeating-linear-gradient(0deg,rgba(35,73,224,.105) 0px,rgba(35,73,224,.105) 1px,transparent 1px,transparent 26px),repeating-linear-gradient(90deg,rgba(35,73,224,.105) 0px,rgba(35,73,224,.105) 1px,transparent 1px,transparent 26px);box-shadow:none;opacity:1}
+.art:after {content:"FIG. 01  /  DISTRIBUTED SYSTEMS";position:absolute;left:17px;bottom:15px;font:700 10px/1.3 'Courier New',monospace;color:#2348c1;letter-spacing:.08em;pointer-events:none}
+.art svg {width:94%;margin:0;overflow:visible}
+main>section[id] {position:relative;counter-increment:chapter;padding-block:84px 92px;border-color:var(--line)}
+main>section[id] .eyebrow {color:#525a56;font-size:11px;letter-spacing:.12em;font-weight:600;gap:10px}
+main>section[id] .eyebrow:before {content:"0" counter(chapter) " /";background:none;width:auto;height:auto;color:var(--blue);white-space:nowrap}
+h2 {font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.04;letter-spacing:-.065em;font-size:clamp(46px,5.3vw,80px);margin:19px 0 43px}
+#work {counter-reset:study;padding-bottom:80px}
+#work details,#work details:nth-of-type(3n+1),#work details:nth-of-type(3n+2),#work details:nth-of-type(3n),#work details[open] {counter-increment:study;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;padding:0}
+#work details:last-child {border-bottom:1px solid var(--line)}
+#work details:hover,#work details:target {border-color:#8da1e9}
+#work summary {grid-template-columns:56px minmax(0,1fr) auto 44px;gap:12px 18px;padding:28px 0;align-items:start}
+#work summary:before {content:counter(study,decimal-leading-zero);font:600 14px/2 'Courier New',monospace;color:var(--blue);grid-row:1/3;grid-column:1}
+#work summary strong {font-size:clamp(23px,2.35vw,34px);font-weight:600;grid-column:2;letter-spacing:-.04em}
+#work summary .mono {grid-column:3;align-self:center;color:var(--blue);font-weight:500;font-size:12px;letter-spacing:.01em}
+#work summary .lead {grid-column:2/4;max-width:860px;color:#505955;line-height:1.65}
+#work summary i,#work details[open] summary i {border:1px solid var(--line);border-radius:3px;grid-column:4;grid-row:1/3;align-self:center;background:none;color:var(--blue);width:42px;height:42px;line-height:39px;transform:none}
+#work details[open] summary i {background:var(--blue);border-color:var(--blue);color:white}
+#work .desc {margin-left:74px;margin-right:62px}
+#work .desc>div:not(.tags) {border-left:1px solid #d1d4cd;padding-left:17px}
+#work .tags {font-size:12px;color:var(--blue)}
+#demos .pair {gap:0;border:1px solid #171f34;border-radius:3px;overflow:hidden}
+#demos .experiment,#demos .experiment:nth-child(2) {border-radius:0;background:#15264f;border:0;padding:clamp(24px,3vw,42px)}
+#demos .experiment:nth-child(2) {background:#1e315c;border-left:1px solid #45577e}
+#demos .experiment .graph {padding:0 2%;margin-bottom:25px}
+#demos .experiment .primary {background:#dbe6ff;color:#142653;border-color:#dbe6ff;box-shadow:none}
+#demos .experiment .primary:hover {background:#fff}
+#github .source-list a {transition:background .2s;border-color:var(--line)}
+#github .source-list a:hover {background:#eaeef9}
+#android .forks a {border-color:var(--line)}
+#writing .writing-grid {gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#writing .writing-note,#writing .writing-note:nth-child(n) {background:transparent;border:0;border-radius:0;padding:25px 25px 25px 0}
+#writing .writing-note:not(:first-child) {border-left:1px solid var(--line);padding-left:25px}
+.writing-flow {background:#e7ebf8;border-radius:3px}
+.writing-flow span:not([aria-hidden]) {border-radius:2px;background:#f7f8fd}
+.job {padding:34px 0 38px}
+.job .role h3 {font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(30px,3.15vw,46px);letter-spacing:-.055em}
+.job .role time {font-size:12px;color:#4b5350}
+.highlights {gap:0;margin:34px 0 10px;border-top:1px solid var(--line);border-left:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr))}
+.highlights article,.highlights article:nth-child(n) {background:transparent;border:none;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:24px;min-width:0}
+.highlights h4 svg {border-radius:4px;background:#e4eafe;width:33px;height:33px}
+.highlights p {color:#4b5350}
+.portrait {border-radius:3px;aspect-ratio:.9;object-position:50% 57%}
+#contact .mail {font-size:clamp(18px,3.2vw,39px);overflow-wrap:anywhere}
+#contact h2 {font-size:clamp(49px,7vw,100px);font-style:italic;color:var(--blue)}
+footer {padding-block:27px;color:#515a54}
+@media(max-width:1060px){
+ .hero {grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:4%;padding:60px 0 65px}
+ .hero h1 {font-size:clamp(66px,10vw,112px)}
+}
+@media(max-width:960px){
+ #work summary {grid-template-columns:32px minmax(0,1fr) 42px;gap:7px 12px;padding:24px 0}
+ #work summary:before {grid-column:1;grid-row:1/4}
+ #work summary .mono {grid-column:2;grid-row:1}
+ #work summary strong {grid-column:2;grid-row:2}
+ #work summary i {grid-column:3;grid-row:1/3}
+ #work summary .lead {grid-column:2/4;grid-row:3}
+ #work .desc {margin-left:44px;margin-right:0}
+ #writing .writing-note,#writing .writing-note:not(:first-child) {border-left:0;border-bottom:1px solid var(--line);padding:22px 0}
+ #writing .writing-note:last-child {border-bottom:0}
+ .highlights {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ #demos .experiment:nth-child(2){border-left:0;border-top:1px solid #45577e}
+}
+@media(max-width:740px){
+ main,footer{width:calc(100% - 34px)}
+ header.liquid-nav{width:calc(100% - 24px);top:8px;margin-top:8px;min-height:58px;padding:7px 11px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:30px;padding:51px 0 42px;min-height:auto}
+ .hero .eyebrow{font-size:10px;letter-spacing:.07em}
+ .hero .eyebrow:before{width:12px}
+ .hero h1{font-size:clamp(72px,21vw,105px);margin:23px 0 29px -3px}
+ .hero .intro{font-size:17px;line-height:1.6}
+ .hero .links{margin-top:25px;gap:14px}
+ .art{max-width:100%;aspect-ratio:1.2;margin:0}
+ .art:after{font-size:9px;bottom:11px;left:12px}
+ main>section[id]{padding-block:48px 60px}
+ h2{font-size:clamp(43px,11.2vw,62px);margin:16px 0 29px;letter-spacing:-.055em}
+ #work {padding-bottom:48px}
+ #work h2 {max-width:100%}
+ #work summary {grid-template-columns:24px minmax(0,1fr) 35px;gap:6px 8px;padding:19px 0}
+ #work summary:before {font-size:12px;line-height:1.9}
+ #work summary .mono {font-size:11px;line-height:1.4}
+ #work summary strong {font-size:23px}
+ #work summary .lead {font-size:15px;line-height:1.55}
+ #work summary i,#work details[open] summary i {width:34px;height:34px;font-size:23px;line-height:30px}
+ #work .desc {margin:0 0 25px 32px}
+ #work .desc>div:not(.tags) {padding-left:10px}
+ #demos .experiment {padding:22px}
+ #demos .experiment h3 {font-size:26px}
+ .highlights {grid-template-columns:1fr}
+ .highlights article,.highlights article:nth-child(n){padding:19px}
+ #contact .portrait{aspect-ratio:1.15;width:min(100%,400px)}
+ #contact .links{gap:12px}
+}
+@media(max-width:350px){.hero h1{font-size:69px}.hero .links{gap:10px}.hero .eyebrow{font-size:9px}.hero .primary{padding:10px 12px}}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){header.liquid-nav,header.liquid-nav.refractive{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}}
